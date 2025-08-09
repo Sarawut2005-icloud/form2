@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบสอบถามสุขภาพ (demo) </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #5d5d81;
+            --secondary-color: #8c7356;
+            --background-color: #f1f0e8;
+            --card-bg-color: #ffffff;
+            --text-color: #2c2c2c;
+            --border-color: #e2e2e2;
+            --input-bg-color: #f8f8f8;
+            --success-color: #4CAF50;
+            --error-color: #d83a56;
+            --warning-color: #e59500;
+            --overweight-color: #cd6133;
+            --obese-color: #a42c2c;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medical-cross {
+            position: absolute;
+            font-size: 80px;
+            color: var(--secondary-color);
+            opacity: 0.1;
+            pointer-events: none;
+            animation: moveCross 20s infinite ease-in-out alternate;
+            user-select: none;
+        }
+
+        .medical-cross:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .medical-cross:nth-child(2) { bottom: 15%; right: 10%; animation-delay: 5s; }
+        .medical-cross:nth-child(3) { top: 50%; right: 25%; animation-delay: 10s; }
+        .medical-cross:nth-child(4) { top: 30%; left: 30%; animation-delay: 3s; }
+        .medical-cross:nth-child(5) { bottom: 5%; left: 50%; animation-delay: 8s; }
+        .medical-cross:nth-child(6) { top: 70%; right: 40%; animation-delay: 13s; }
+
+        @keyframes moveCross {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(50px, -30px) scale(1.2) rotate(45deg); }
+            100% { transform: translate(-50px, 20px) scale(0.9) rotate(90deg); }
+        }
+
+        .container {
+            z-index: 1;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: var(--card-bg-color);
+            width: 600px;
+            max-width: 90%;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .form-title {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .input-field, .textarea-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--input-bg-color);
+            font-family: 'Sarabun', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .textarea-field {
+            resize: vertical;
+            min-height: 80px;
+            display: none;
+        }
+
+        .input-field:focus, .textarea-field:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(93, 93, 129, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-option {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--input-bg-color);
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .radio-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .radio-option.selected {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9em;
+            margin-top: 5px;
+            min-height: 1.2em;
+            display: none;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 25px;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .submit-button:hover {
+            background-color: #4b4b6c;
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            z-index: 100;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover {
+            color: var(--text-color);
+        }
+
+        .modal-text {
+            line-height: 1.6;
+        }
+
+        .modal-text .bmi-category {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .modal-text .bmi-value {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="medical-cross">✙</div>
+    <div class="medical-cross">✙</div>
+    <div class="medical-cross">✙</div>
+    <div class="medical-cross">✙</div>
+    <div class="medical-cross">✙</div>
+    <div class="medical-cross">✙</div>
+
+    <div class="container">
+        <h2 class="form-title">แบบสอบถามสุขภาพ</h2>
+        <form id="healthForm">
+
+            <div class="form-group">
+                <label for="age">อายุ (ปี)</label>
+                <input type="number" id="age" name="age" class="input-field" min="15" max="60">
+                <div id="ageError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label>เพศ</label>
+                <div class="radio-group">
+                    <label class="radio-option" id="maleLabel">
+                        <input type="radio" name="gender" value="male">ชาย
+                    </label>
+                    <label class="radio-option" id="femaleLabel">
+                        <input type="radio" name="gender" value="female">หญิง
+                    </label>
+                </div>
+                <div id="genderError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="weight">น้ำหนัก (กิโลกรัม)</label>
+                <input type="number" id="weight" name="weight" class="input-field" step="0.1">
+                <div id="weightError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="height">ส่วนสูง (เซนติเมตร)</label>
+                <input type="number" id="height" name="height" class="input-field" step="0.1">
+                <div id="heightError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="hasDisease" name="hasDisease">
+                    <label for="hasDisease">มีโรคประจำตัว</label>
+                </div>
+                <textarea id="diseaseDetails" name="diseaseDetails" class="textarea-field" placeholder="โปรดระบุโรคประจำตัว..."></textarea>
+                <div id="diseaseError" class="error-message"></div>
+            </div>
+
+            <button type="submit" class="submit-button">คำนวณ BMI</button>
+        </form>
+    </div>
+
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="modal-header">ผลการประเมินสุขภาพ</div>
+            <div id="modalMessage" class="modal-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const healthForm = document.getElementById('healthForm');
+        const ageInput = document.getElementById('age');
+        const weightInput = document.getElementById('weight');
+        const heightInput = document.getElementById('height');
+        const hasDiseaseCheckbox = document.getElementById('hasDisease');
+        const diseaseDetailsTextarea = document.getElementById('diseaseDetails');
+        const resultModal = document.getElementById('resultModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeButton = document.querySelector('.close-button');
+        const maleLabel = document.getElementById('maleLabel');
+        const femaleLabel = document.getElementById('femaleLabel');
+        const genderRadios = document.querySelectorAll('input[name="gender"]');
+
+        genderRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                maleLabel.classList.remove('selected');
+                femaleLabel.classList.remove('selected');
+                if (radio.value === 'male') {
+                    maleLabel.classList.add('selected');
+                } else {
+                    femaleLabel.classList.add('selected');
+                }
+            });
+        });
+
+        hasDiseaseCheckbox.addEventListener('change', function() {
+            diseaseDetailsTextarea.style.display = this.checked ? 'block' : 'none';
+        });
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.querySelectorAll('.input-field, .textarea-field').forEach(el => {
+                el.style.borderColor = 'var(--border-color)';
+            });
+        }
+
+        healthForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            clearErrors();
+
+            let isValid = true;
+
+            const age = parseInt(ageInput.value);
+            if (isNaN(age) || age < 15 || age > 60) {
+                document.getElementById('ageError').textContent = 'อายุต้องอยู่ระหว่าง 15-60 ปี';
+                document.getElementById('ageError').style.display = 'block';
+                ageInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+
+            const weight = parseFloat(weightInput.value);
+            if (isNaN(weight) || weight <= 0) {
+                document.getElementById('weightError').textContent = 'น้ำหนักต้องเป็นค่าบวก';
+                document.getElementById('weightError').style.display = 'block';
+                weightInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+
+            const height = parseFloat(heightInput.value);
+            if (isNaN(height) || height <= 0) {
+                document.getElementById('heightError').textContent = 'ส่วนสูงต้องเป็นค่าบวก';
+                document.getElementById('heightError').style.display = 'block';
+                heightInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+
+            if (hasDiseaseCheckbox.checked && diseaseDetailsTextarea.value.trim() === '') {
+                document.getElementById('diseaseError').textContent = 'กรุณาระบุรายละเอียดโรคประจำตัว';
+                document.getElementById('diseaseError').style.display = 'block';
+                diseaseDetailsTextarea.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+
+            const selectedGender = document.querySelector('input[name="gender"]:checked');
+            if (!selectedGender) {
+                document.getElementById('genderError').textContent = 'กรุณาเลือกเพศ';
+                document.getElementById('genderError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                const heightInMeters = height / 100;
+                const bmi = weight / (heightInMeters * heightInMeters);
+
+                let bmiCategory = '';
+                let resultMessage = '';
+                let resultColor = '';
+
+                if (bmi < 18.5) {
+                    bmiCategory = 'น้ำหนักน้อย';
+                    resultMessage = 'คุณมีน้ำหนักน้อยกว่าเกณฑ์ปกติ ควรดูแลสุขภาพและเพิ่มน้ำหนักให้เหมาะสม';
+                    resultColor = 'var(--secondary-color)';
+                } else if (bmi >= 18.5 && bmi < 23) {
+                    bmiCategory = 'น้ำหนักปกติ';
+                    resultMessage = 'คุณมีน้ำหนักอยู่ในเกณฑ์ปกติแล้ว เยี่ยมมาก';
+                    resultColor = 'var(--success-color)';
+                } else if (bmi >= 23 && bmi < 25) {
+                    bmiCategory = 'น้ำหนักเกิน';
+                    resultMessage = 'คุณเริ่มมีน้ำหนักเกินเกณฑ์ ควรเริ่มควบคุมอาหารและออกกำลังกาย';
+                    resultColor = 'var(--warning-color)';
+                } else if (bmi >= 25 && bmi < 30) {
+                    bmiCategory = 'อ้วน';
+                    resultMessage = 'คุณอยู่ในภาวะอ้วน ควรปรึกษาแพทย์เพื่อการดูแลสุขภาพที่เหมาะสม';
+                    resultColor = 'var(--overweight-color)';
+                } else {
+                    bmiCategory = 'อ้วนมาก';
+                    resultMessage = 'คุณอยู่ในภาวะอ้วนมาก ควรปรึกษาแพทย์เพื่อการดูแลสุขภาพที่เหมาะสม';
+                    resultColor = 'var(--obese-color)';
+                }
+
+                modalMessage.innerHTML = `
+                    <div class="bmi-category" style="color: ${resultColor};">${bmiCategory}</div>
+                    <div class="bmi-value">ค่า BMI ของคุณคือ: <b>${bmi.toFixed(2)}</b></div>
+                    <p>${resultMessage}</p>
+                    ${hasDiseaseCheckbox.checked && diseaseDetailsTextarea.value.trim() !== '' ? `<p><b>โรคประจำตัว:</b> ${diseaseDetailsTextarea.value}</p>` : ''}
+                `;
+                resultModal.style.display = 'flex';
+            }
+        });
+
+        closeButton.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+        });
+
+        window.onclick = function(event) {
+            if (event.target === resultModal) {
+                resultModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
